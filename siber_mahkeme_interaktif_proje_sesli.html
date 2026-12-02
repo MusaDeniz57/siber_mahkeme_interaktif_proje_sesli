@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siber Mahkeme — İnteraktif Proje Sözlüğü (51 İfade)</title>
+    <style>
+        /* =========================================================
+           SİBER MAHKEME PROJE SÖZLÜĞÜ - TEMA VE TASARIM DEĞİŞKENLERİ
+           (Siber Mahkeme ana arayüzü ile uyumlu koyu tema paleti)
+        ========================================================= */
+        :root {
+            --bg-main: #161625;
+            --bg-gradient: radial-gradient(circle at top right, #252542 0%, #161625 60%);
+            --panel-bg: #232338;
+            --card-bg: #2a2a44;
+            --card-hover: #323252;
+            --border-color: #3b3b5c;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-gold: #ffcc00;
+            --accent-cyan: #00e5ff;
+            --accent-green: #4caf50;
+            --accent-orange: #ff9800;
+            --accent-red: #f44336;
+            --accent-purple: #a855f7;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-main);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           ÜST BAŞLIK VE SES KONTROL PANELİ
+        ========================================================= */
+        header {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 204, 0, 0.14);
+            border: 2px solid var(--accent-gold);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            color: var(--accent-gold);
+            letter-spacing: 0.3px;
+        }
+
+        .brand p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .badge-51 {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-left: 6px;
+        }
+
+        /* Kontrol Çubuğu (Arama + Hız + Durdur) */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: #171728;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px 38px 11px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+            padding: 4px;
+        }
+
+        .speed-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #171728;
+            padding: 6px 10px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .speed-group span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .speed-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .speed-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .speed-btn.active {
+            background: var(--accent-cyan);
+            color: #0f172a;
+        }
+
+        .stop-btn {
+            background: rgba(244, 67, 54, 0.18);
+            border: 1px solid var(--accent-red);
+            color: #ff8a80;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .stop-btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        /* Ses Uyarısı Kutusu */
+        .tts-warning {
+            display: none;
+            background: rgba(255, 152, 0, 0.15);
+            border: 1px solid var(--accent-orange);
+            color: #ffd54f;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+        }
+
+        /* =========================================================
+           2 ANA YÖN BUTONU (TR -> EN  /  EN -> TR)
+        ========================================================= */
+        .direction-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .dir-btn {
+            background: var(--panel-bg);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            padding: 18px 20px;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .dir-btn:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .dir-btn.active {
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.18) 0%, rgba(0, 229, 255, 0.12) 100%);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 22px rgba(255, 204, 0, 0.2);
+        }
+
+        .dir-title {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dir-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .dir-indicator {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .dir-btn.active .dir-indicator {
+            background: var(--accent-gold);
+            color: #161625;
+            font-weight: bold;
+        }
+
+        /* =========================================================
+           4 ALT KATEGORİ BUTONU
+        ========================================================= */
+        .subcategories-wrapper {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .subcategories-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .subcategories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .sub-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            padding: 14px 14px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.2s ease;
+            min-height: 86px;
+        }
+
+        .sub-btn:hover {
+            background: var(--card-hover);
+            border-color: var(--accent-cyan);
+        }
+
+        .sub-btn.active {
+            background: rgba(0, 229, 255, 0.14);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.18);
+        }
+
+        .sub-btn-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .sub-icon {
+            font-size: 1.35rem;
+        }
+
+        .sub-count {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-gold);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .sub-btn.active .sub-count {
+            background: var(--accent-cyan);
+            color: #161625;
+        }
+
+        .sub-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* =========================================================
+           DİYALOG / İFADE BUTON LİSTESİ
+        ========================================================= */
+        .phrases-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 0 4px;
+        }
+
+        .phrases-header h2 {
+            font-size: 1.15rem;
+            color: var(--accent-gold);
+        }
+
+        .phrases-hint {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .phrases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+            gap: 14px;
+        }
+
+        .phrase-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            text-align: left;
+            user-select: none;
+        }
+
+        .phrase-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(255, 204, 0, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* Seslendirme aktifken kart animasyonu */
+        .phrase-card.speaking {
+            border-color: var(--accent-green);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, var(--card-bg) 100%);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.35);
+        }
+
+        .phrase-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phrase-no {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            background: rgba(0, 229, 255, 0.12);
+            padding: 3px 9px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .phrase-cat-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .primary-text {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.45;
+        }
+
+        .secondary-text {
+            font-size: 0.96rem;
+            color: #cbd5e1;
+            padding-left: 12px;
+            border-left: 3px solid var(--accent-gold);
+            line-height: 1.45;
+        }
+
+        .phrase-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .speak-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(76, 175, 80, 0.18);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: #81c784;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.83rem;
+            font-weight: 700;
+        }
+
+        .phrase-card.speaking .speak-pill {
+            background: var(--accent-green);
+            color: #fff;
+        }
+
+        .alt-speak-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .alt-speak-btn:hover {
+            background: var(--accent-gold);
+            color: #161625;
+            border-color: var(--accent-gold);
+        }
+
+        /* Ses Dalgası Animasyonu */
+        .wave {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .wave i {
+            display: block;
+            width: 3px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 2px;
+            animation: wavePulse 0.7s infinite ease-in-out;
+        }
+
+        .wave i:nth-child(2) { animation-delay: 0.15s; }
+        .wave i:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes wavePulse {
+            0%, 100% { height: 4px; }
+            50% { height: 12px; }
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--panel-bg);
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+        }
+
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding-bottom: 16px;
+        }
+
+        /* =========================================================
+           MOBİL VE TABLET UYUMLULUĞU (RESPONSIVE)
+        ========================================================= */
+        @media (max-width: 900px) {
+            .subcategories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .phrases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .direction-section {
+                grid-template-columns: 1fr;
+            }
+            .subcategories-grid {
+                grid-template-columns: 1fr;
+            }
+            .speed-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .stop-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ÜST BAŞLIK VE KONTROLLER -->
+        <header>
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon">⚖️</div>
+                    <div>
+                        <h1>Siber Mahkeme — İnteraktif Proje Sözlüğü <span class="badge-51">51 Dava / 51 İfade</span></h1>
+                        <p>Erasmus+ Dijital Vatandaşlık ve Hukuk Simülatörü İki Dilli Konuşma Rehberi</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ttsWarning" class="tts-warning">
+                ⚠️ Tarayıcınızda Türkçe veya İngilizce ses paketi kısıtlı görünüyor. Metinler görüntülenebilir; seslendirme için Chrome veya Edge tarayıcı önerilir.
+            </div>
+
+            <div class="controls-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Tüm 51 ifadede ara (Örn: telif, copyright, CSV, 60 saniye, AI)...">
+                    <button id="clearSearchBtn" class="clear-search" title="Aramayı Temizle">✕</button>
+                </div>
+
+                <div class="speed-group" role="group" aria-label="Konuşma Hızı">
+                    <span>🔊 Hız:</span>
+                    <button class="speed-btn" data-rate="0.75">0.75x</button>
+                    <button class="speed-btn active" data-rate="1">1.0x</button>
+                    <button class="speed-btn" data-rate="1.2">1.2x</button>
+                </div>
+
+                <button id="stopAudioBtn" class="stop-btn" title="Sesi Durdur">
+                    ⏹️ Sesi Durdur
+                </button>
+            </div>
+        </header>
+
+        <!-- 2 ANA YÖN BUTONU -->
+        <section class="direction-section" aria-label="Çeviri Yönü Seçimi">
+            <button id="btnTrToEn" class="dir-btn active" onclick="setDirection('TR_EN')">
+                <div>
+                    <div class="dir-title">🇹🇷 Türkçe → İngilizce 🇬🇧</div>
+                    <div class="dir-sub">Türkçe ifadeyi gör, tıklayarak İngilizce telaffuzunu dinle</div>
+                </div>
+                <div class="dir-indicator">✓</div>
+            </button>
+
+            <button id="btnEnToTr" class="dir-btn" onclick="setDirection('EN_TR')">
+                <div>
+                    <div class="dir-title">🇬🇧 İngilizce → Türkçe 🇹🇷</div>
+                    <div class="dir-sub">İngilizce ifadeyi gör, tıklayarak Türkçe karşılığını dinle</div>
+                </div>
+                <div class="dir-indicator">⇄</div>
+            </button>
+        </section>
+
+        <!-- 4 ALT KATEGORİ BUTONU -->
+        <section class="subcategories-wrapper" aria-label="Diyalog Alt Kategorileri">
+            <div class="subcategories-label">
+                <span id="activeDirectionLabel">Aktif Mod: 🇹🇷 Türkçe → İngilizce (4 Alt Kategori)</span>
+                <span>Toplam: 51 İfade</span>
+            </div>
+            <div class="subcategories-grid" id="subcategoriesGrid">
+                <!-- JavaScript ile 4 alt buton oluşturulur -->
+            </div>
+        </section>
+
+        <!-- SEÇİLEN KATEGORİNİN DİYALOG BUTONLARI -->
+        <main>
+            <div class="phrases-header">
+                <h2 id="currentCategoryTitle">1. Projeyi ve Sistemi Tanıtma</h2>
+                <span class="phrases-hint" id="phrasesHint">💡 Bir ifadeye tıkladığınızda hedef dilde seslendirilir.</span>
+            </div>
+            <div class="phrases-grid" id="phrasesGrid">
+                <!-- JavaScript ile diyalog kartları/butonları oluşturulur -->
+            </div>
+        </main>
+
+        <footer>
+            Siber Mahkeme Erasmus+ Projesi • 51 Dijital Hukuk Senaryosuna Atıfla Hazırlanmıştır • Çevrimdışı Laboratuvar Kullanımına Uygundur
+        </footer>
+    </div>
+
+    <script>
+        /* =====================================================================
+           51 DİYALOG VERİSİ (13 + 14 + 12 + 12 = 51 İFADE)
+           Projedeki 51 dava senaryosu ve yazılım mimarisiyle birebir uyumludur.
+        ===================================================================== */
+        const CATEGORIES = [
+            {
+                id: 'tanitim',
+                icon: '⚖️',
+                title: '1. Projeyi ve Sistemi Tanıtma',
+                phrases: [
+                    {
+                        no: 1,
+                        tr: 'Projemizin adı "Siber Mahkeme" ve temel amacı öğrencilerde dijital vatandaşlık bilincini artırmaktır.',
+                        en: 'Our project is called "Cyber Court," and its main aim is to raise digital citizenship awareness among students.'
+                    },
+                    {
+                        no: 2,
+                        tr: 'Bu uygulama, bilgisayar ağı üzerinden tarayıcı tabanlı erişilebilen gerçek zamanlı bir simülatördür.',
+                        en: 'This application is a real-time browser-based simulator accessible over a local computer network.'
+                    },
+                    {
+                        no: 3,
+                        tr: 'Sistemde telif hakları, veri gizliliği, dijital zorbalık ve yapay zekâ etiğiyle ilgili tam 51 dava senaryosu yer alıyor.',
+                        en: 'The system features 51 case scenarios covering copyright, data privacy, cyberbullying, and AI ethics.'
+                    },
+                    {
+                        no: 4,
+                        tr: 'Öğrenciler birer hukuk insanı gibi düşünerek karşılarına gelen her dijital vakada karar veriyor.',
+                        en: 'Students think like legal professionals and make a decision on each digital case presented to them.'
+                    },
+                    {
+                        no: 5,
+                        tr: 'Yalnızca suçlu ve masum demek yerine dört karar seçeneğimiz var: Masum, Etik İhlal, Yasal Risk ve Suçlu.',
+                        en: 'Instead of just guilty or innocent, we have four decision options: Innocent, Ethical Violation, Legal Risk, and Guilty.'
+                    },
+                    {
+                        no: 6,
+                        tr: 'Her dava için 60 saniye karar süremiz var ve seçim sonrasında hukuki gerekçeyi ekranda görüyoruz.',
+                        en: 'We have 60 seconds to decide on each case, and afterward, we see the legal reasoning on the screen.'
+                    },
+                    {
+                        no: 7,
+                        tr: 'Uygulamamız Türkçe, İngilizce ve Almanca olmak üzere üç farklı dil seçeneğini destekliyor.',
+                        en: 'Our application supports three different language options: Turkish, English, and German.'
+                    },
+                    {
+                        no: 8,
+                        tr: 'Öğretmen panelinden sınıf odası oluşturabiliyor ve öğrencilerin cevaplarını canlı olarak takip edebiliyoruz.',
+                        en: 'From the teacher panel, we can create a classroom room and monitor students’ answers live.'
+                    },
+                    {
+                        no: 9,
+                        tr: 'Oturum sonunda öğretmen panelinden CSV formatında detaylı başarı ve dava analizi raporu alabiliyoruz.',
+                        en: 'At the end of the session, we can export a detailed performance and case analysis report in CSV format from the teacher panel.'
+                    },
+                    {
+                        no: 10,
+                        tr: 'Raporlarda öğrencilerin başarı yüzdelerini ve sınıfın en çok zorlandığı davayı otomatik görebiliyoruz.',
+                        en: 'In the reports, we can automatically see students’ success percentages and the hardest case for the class.'
+                    },
+                    {
+                        no: 11,
+                        tr: 'Amacımız öğrencilerin internet dünyasındaki hak ve sorumluluklarını eğlenerek ve tartışarak öğrenmeleridir.',
+                        en: 'Our goal is for students to learn their rights and responsibilities in the online world through fun and discussion.'
+                    },
+                    {
+                        no: 12,
+                        tr: 'Bu yazılım, öğretmenlerin bilişim, rehberlik ve yabancı dil derslerinde kullanabileceği ölçülebilir bir eğitim aracıdır.',
+                        en: 'This software is a measurable educational tool that teachers can use in IT, guidance, and foreign language classes.'
+                    },
+                    {
+                        no: 13,
+                        tr: 'Herhangi bir kurulum gerektirmeden laboratuvardaki tüm bilgisayarlardan aynı anda bağlanabiliyoruz.',
+                        en: 'Without requiring any installation, we can connect simultaneously from all computers in the lab.'
+                    }
+                ]
+            },
+            {
+                id: 'tartisma',
+                icon: '💬',
+                title: '2. Dava Tartışma ve Gerekçelendirme',
+                phrases: [
+                    {
+                        no: 14,
+                        tr: 'Bence bu davranış suçlu sayılır çünkü kişisel verilerin gizliliğini açıkça ihlal ediyor.',
+                        en: 'In my opinion, this behavior counts as guilty because it clearly violates personal data privacy.'
+                    },
+                    {
+                        no: 15,
+                        tr: 'Burada doğrudan bir suç yok ama kesinlikle akademik dürüstlüğe aykırı bir etik ihlal var.',
+                        en: 'There is no direct crime here, but there is definitely an ethical violation against academic integrity.'
+                    },
+                    {
+                        no: 16,
+                        tr: 'Bu durum yasal risk taşıyor çünkü oyun şirketinin kullanım şartları ihlal edilmiş.',
+                        en: 'This situation carries a legal risk because the game company’s terms of service have been violated.'
+                    },
+                    {
+                        no: 17,
+                        tr: 'Bence bu öğrenci masum çünkü kaynağını belirtmiş ve ticari bir kazanç elde etmemiş.',
+                        en: 'I think this student is innocent because they cited the source and made no commercial profit.'
+                    },
+                    {
+                        no: 18,
+                        tr: 'Arkadaşının fotoğrafını izinsiz çekip sınıf grubunda paylaşmak dijital zorbalıktır.',
+                        en: 'Taking a friend’s photo without permission and sharing it in a class group is digital bullying.'
+                    },
+                    {
+                        no: 19,
+                        tr: 'Yapay zekâya ödev veya kod yazdırıp kendi emeği gibi sunmak intihal kapsamına girer.',
+                        en: 'Having AI write homework or code and submitting it as one’s own work falls under plagiarism.'
+                    },
+                    {
+                        no: 20,
+                        tr: 'Yapay zekâyı konuyu anlamak için bir öğrenme aracı olarak kullanmak ise tamamen olumludur.',
+                        en: 'Using AI as a learning tool to understand a topic, on the other hand, is completely positive.'
+                    },
+                    {
+                        no: 21,
+                        tr: 'Açık kaynak kodlu bir kütüphaneyi MIT lisans kurallarına uyarak kullanmak tamamen yasaldır.',
+                        en: 'Using an open-source library in compliance with MIT license rules is completely legal.'
+                    },
+                    {
+                        no: 22,
+                        tr: 'Bedava internet vaadiyle gelen şüpheli bağlantılara tıklamak büyük bir oltalama riskidir.',
+                        en: 'Clicking on suspicious links promising free internet is a major phishing risk.'
+                    },
+                    {
+                        no: 23,
+                        tr: 'Kendi şifreni bile olsa bir arkadaşına vermek hesap güvenliği açısından ciddi bir risktir.',
+                        en: 'Giving your password to a friend, even voluntarily, is a serious risk for account security.'
+                    },
+                    {
+                        no: 24,
+                        tr: 'Ünlü bir sanatçının sesini yapay zekâ ile klonlamak kişilik haklarına saldırıdır.',
+                        en: 'Cloning a famous artist’s voice using AI is an infringement of personality rights.'
+                    },
+                    {
+                        no: 25,
+                        tr: 'Korsan veya kırılmış yazılım indirmek hem telif ihlalidir hem de cihaza zararlı yazılım bulaştırabilir.',
+                        en: 'Downloading pirated or cracked software is both a copyright violation and can infect the device with malware.'
+                    },
+                    {
+                        no: 26,
+                        tr: 'Senin kararına katılmıyorum; hukuki gerekçeyi birlikte tekrar okuyup tartışalım mı?',
+                        en: 'I disagree with your decision; shall we read and discuss the legal reasoning together again?'
+                    },
+                    {
+                        no: 27,
+                        tr: 'Sizin ülkenizde bu tür bir dijital vaka yasal olarak nasıl değerlendirilir?',
+                        en: 'How would a digital case like this be legally evaluated in your country?'
+                    }
+                ]
+            },
+            {
+                id: 'yonerge',
+                icon: '🎓',
+                title: '3. Öğretmen & Kolaylaştırıcı Yönergeleri',
+                phrases: [
+                    {
+                        no: 28,
+                        tr: 'Lütfen tarayıcınızı açın ve akıllı tahtada görünen oda kodunu ekrana girin.',
+                        en: 'Please open your browser and enter the room code displayed on the smartboard.'
+                    },
+                    {
+                        no: 29,
+                        tr: 'Kendi takma adınızı yazın ve tüm sınıf bağlanana kadar bekleme ekranında kalın.',
+                        en: 'Type your nickname and stay on the waiting screen until the whole class connects.'
+                    },
+                    {
+                        no: 30,
+                        tr: 'İlk davayı başlatıyorum, senaryo metnini dikkatlice okuyup analiz edin.',
+                        en: 'I am starting the first case; read and analyze the scenario text carefully.'
+                    },
+                    {
+                        no: 31,
+                        tr: 'Karar vermek için 60 saniyeniz var, sürenizi verimli ve dikkatli kullanın.',
+                        en: 'You have 60 seconds to make your decision; use your time efficiently and carefully.'
+                    },
+                    {
+                        no: 32,
+                        tr: 'İsterseniz sağ üst köşedeki menüden dili İngilizce veya Almancaya çevirebilirsiniz.',
+                        en: 'If you wish, you can switch the language to English or German from the menu in the top right corner.'
+                    },
+                    {
+                        no: 33,
+                        tr: 'Bu davada neden "Yasal Risk" yerine "Suçlu" seçeneğini işaretlediniz?',
+                        en: 'Why did you choose "Guilty" instead of "Legal Risk" in this case?'
+                    },
+                    {
+                        no: 34,
+                        tr: 'Şimdi gerekçe bölümüne odaklanalım ve verdiğimiz kararları hukuki açıklamayla karşılaştıralım.',
+                        en: 'Now let’s focus on the reasoning section and compare our decisions with the legal explanation.'
+                    },
+                    {
+                        no: 35,
+                        tr: 'Gerekçedeki hangi detay fikrinizi değiştirdi veya sizi şaşırttı?',
+                        en: 'Which detail in the reasoning changed your mind or surprised you?'
+                    },
+                    {
+                        no: 36,
+                        tr: 'Harika, bu davada sınıfın büyük çoğunluğu doğru hukuki kararı verdi.',
+                        en: 'Great, in this case the vast majority of the class made the right legal decision.'
+                    },
+                    {
+                        no: 37,
+                        tr: 'Bu dava sınıfımızın en çok zorlandığı vaka oldu, gelin nedenini birlikte inceleyelim.',
+                        en: 'This case turned out to be the hardest one for our class; let’s examine why together.'
+                    },
+                    {
+                        no: 38,
+                        tr: 'Duyuru panelinden gönderdiğim ipucunu kontrol edin ve sonraki davaya hazırlanın.',
+                        en: 'Check the hint I sent from the announcement panel and get ready for the next case.'
+                    },
+                    {
+                        no: 39,
+                        tr: 'Oturumu tamamlıyoruz; şimdi final sıralamasını ve CSV değerlendirme raporunu inceleyeceğiz.',
+                        en: 'We are wrapping up the session; now we will review the final ranking and the CSV evaluation report.'
+                    }
+                ]
+            },
+            {
+                id: 'isbirligi',
+                icon: '🌍',
+                title: '4. Ortak Okullarla İş Birliği ve Geliştirme',
+                phrases: [
+                    {
+                        no: 40,
+                        tr: 'Kendi ülkenizdeki dijital mevzuata ve okul kültürüne uygun yeni davalar ekleyebilir misiniz?',
+                        en: 'Could you add new cases tailored to the digital legislation and school culture in your own country?'
+                    },
+                    {
+                        no: 41,
+                        tr: 'Öğrencilerinizin günlük hayatta en sık karşılaştığı çevrimiçi telif ve gizlilik sorunları nelerdir?',
+                        en: 'What are the most common online copyright and privacy issues your students face in daily life?'
+                    },
+                    {
+                        no: 42,
+                        tr: 'Ortak okulların katkılarıyla 51 davadan oluşan senaryo havuzumuzu daha da genişletmek istiyoruz.',
+                        en: 'With the contributions of partner schools, we want to expand our scenario pool of 51 cases even further.'
+                    },
+                    {
+                        no: 43,
+                        tr: 'Geri bildirimlerinize göre tur sonunda sınıf liderlik tablosu ve karar dağılımı özeti ekleyebiliriz.',
+                        en: 'Based on your feedback, we can add a class leaderboard and decision distribution summary at the end of each round.'
+                    },
+                    {
+                        no: 44,
+                        tr: 'Sınıf içi münazaraları güçlendirmek için öğretmen paneline özel tartışma modları tasarlayabiliriz.',
+                        en: 'To strengthen classroom debates, we can design dedicated discussion modes for the teacher panel.'
+                    },
+                    {
+                        no: 45,
+                        tr: 'Farklı yaş ve dil seviyelerindeki öğrenciler için 60 saniyelik süreyi esnek hale getirebiliriz.',
+                        en: 'We can make the 60-second timer flexible for students of different ages and language levels.'
+                    },
+                    {
+                        no: 46,
+                        tr: 'Öğrencilerin seviyesine göre ipucu ve hukuki gerekçe derinliğini ayarlanabilir yapabiliriz.',
+                        en: 'We can make the depth of hints and legal reasoning adjustable according to the students’ level.'
+                    },
+                    {
+                        no: 47,
+                        tr: 'Senaryoları kendi ana dilinize uyarlamak için JSON veri yapısını birlikte düzenleyebiliriz.',
+                        en: 'We can edit the JSON data structure together to adapt the scenarios into your native language.'
+                    },
+                    {
+                        no: 48,
+                        tr: 'Ortak çevrimiçi oturumlarda aynı davayı çözüp ülkelerimiz arasındaki bakış açılarını karşılaştıralım.',
+                        en: 'Let’s solve the same case in joint online sessions and compare perspectives between our countries.'
+                    },
+                    {
+                        no: 49,
+                        tr: 'Elde ettiğimiz CSV analiz sonuçlarını ortak bir dijital vatandaşlık raporunda birleştirebiliriz.',
+                        en: 'We can combine the CSV analysis results we obtain into a joint digital citizenship report.'
+                    },
+                    {
+                        no: 50,
+                        tr: 'Hareketlilik öncesinde bu sözlüğü kullanarak öğrencilerimizin İngilizce kavram hazırlığını destekliyoruz.',
+                        en: 'Before the mobility, we use this phrasebook to support our students’ English terminology preparation.'
+                    },
+                    {
+                        no: 51,
+                        tr: 'Birlikte geliştirdiğimiz bu açık eğitim kaynağını tüm Avrupa’daki okullarla paylaşmayı hedefliyoruz.',
+                        en: 'We aim to share this open educational resource we developed together with schools across Europe.'
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           UYGULAMA DURUMU (STATE)
+        ===================================================================== */
+        let currentDirection = 'TR_EN'; // 'TR_EN' veya 'EN_TR'
+        let currentCategoryId = 'tanitim';
+        let searchQuery = '';
+        let speechRate = 1.0;
+        let activeCardEl = null;
+
+        /* =====================================================================
+           SES SENTEZLEME (WEB SPEECH API - OFFLINE & TARAYICI UYUMLU)
+        ===================================================================== */
+        const synth = window.speechSynthesis;
+        let availableVoices = [];
+
+        function loadVoices() {
+            if (!synth) {
+                document.getElementById('ttsWarning').style.display = 'block';
+                return;
+            }
+            availableVoices = synth.getVoices();
+        }
+
+        if (synth) {
+            loadVoices();
+            if (typeof synth.onvoiceschanged !== 'undefined') {
+                synth.onvoiceschanged = loadVoices;
+            }
+        } else {
+            document.getElementById('ttsWarning').style.display = 'block';
+        }
+
+        function stopSpeech() {
+            if (synth) {
+                synth.cancel();
+            }
+            if (activeCardEl) {
+                activeCardEl.classList.remove('speaking');
+                activeCardEl = null;
+            }
+        }
+
+        function speakText(text, langCode, cardElement) {
+            if (!synth) return;
+            stopSpeech();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = langCode;
+            utterance.rate = speechRate;
+            utterance.pitch = 1.0;
+
+            // En uygun yerel/tarayıcı sesini seç
+            if (availableVoices.length > 0) {
+                const prefix = langCode.slice(0, 2).toLowerCase();
+                const matchedVoice =
+                    availableVoices.find(v => v.lang.toLowerCase() === langCode.toLowerCase()) ||
+                    availableVoices.find(v => v.lang.toLowerCase().startsWith(prefix));
+                if (matchedVoice) {
+                    utterance.voice = matchedVoice;
+                }
+            }
+
+            if (cardElement) {
+                activeCardEl = cardElement;
+                cardElement.classList.add('speaking');
+            }
+
+            utterance.onend = () => {
+                if (activeCardEl) {
+                    activeCardEl.classList.remove('speaking');
+                    activeCardEl = null;
+                }
+            };
+
+            utterance.onerror = () => {
+                if (activeCardEl) {
+                    activeCardEl.classList.remove('speaking');
+                    activeCardEl = null;
+                }
+            };
+
+            synth.speak(utterance);
+        }
+
+        /* =====================================================================
+           ARAYÜZ OLUŞTURMA VE ETKİLEŞİM FONKSİYONLARI
+        ===================================================================== */
+        function setDirection(dir) {
+            stopSpeech();
+            currentDirection = dir;
+
+            const btnTrToEn = document.getElementById('btnTrToEn');
+            const btnEnToTr = document.getElementById('btnEnToTr');
+            const label = document.getElementById('activeDirectionLabel');
+            const hint = document.getElementById('phrasesHint');
+
+            if (dir === 'TR_EN') {
+                btnTrToEn.classList.add('active');
+                btnTrToEn.querySelector('.dir-indicator').textContent = '✓';
+                btnEnToTr.classList.remove('active');
+                btnEnToTr.querySelector('.dir-indicator').textContent = '⇄';
+                label.textContent = 'Aktif Mod: 🇹🇷 Türkçe → İngilizce (4 Alt Kategori)';
+                hint.textContent = '💡 İfade butonuna tıkladığınızda İngilizce telaffuzu seslendirilir.';
+            } else {
+                btnEnToTr.classList.add('active');
+                btnEnToTr.querySelector('.dir-indicator').textContent = '✓';
+                btnTrToEn.classList.remove('active');
+                btnTrToEn.querySelector('.dir-indicator').textContent = '⇄';
+                label.textContent = 'Aktif Mod: 🇬🇧 İngilizce → Türkçe (4 Alt Kategori)';
+                hint.textContent = '💡 İfade butonuna tıkladığınızda Türkçe karşılığı seslendirilir.';
+            }
+
+            renderPhrases();
+        }
+
+        function selectCategory(catId) {
+            stopSpeech();
+            currentCategoryId = catId;
+            // Kategori seçilince arama kutusu doluysa temizle ki kategori net görünsün
+            if (searchQuery) {
+                searchQuery = '';
+                document.getElementById('searchInput').value = '';
+                document.getElementById('clearSearchBtn').style.display = 'none';
+            }
+            renderSubcategories();
+            renderPhrases();
+        }
+
+        function renderSubcategories() {
+            const grid = document.getElementById('subcategoriesGrid');
+            grid.innerHTML = '';
+
+            CATEGORIES.forEach(cat => {
+                const btn = document.createElement('button');
+                const isActive = !searchQuery && cat.id === currentCategoryId;
+                btn.className = 'sub-btn' + (isActive ? ' active' : '');
+                btn.onclick = () => selectCategory(cat.id);
+
+                btn.innerHTML = `
+                    <div class="sub-btn-top">
+                        <span class="sub-icon">${cat.icon}</span>
+                        <span class="sub-count">${cat.phrases.length} İfade</span>
+                    </div>
+                    <div class="sub-name">${cat.title}</div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderPhrases() {
+            const grid = document.getElementById('phrasesGrid');
+            const titleEl = document.getElementById('currentCategoryTitle');
+            grid.innerHTML = '';
+
+            let itemsToRender = [];
+
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLocaleLowerCase('tr-TR');
+                CATEGORIES.forEach(cat => {
+                    cat.phrases.forEach(p => {
+                        if (
+                            p.tr.toLocaleLowerCase('tr-TR').includes(q) ||
+                            p.en.toLowerCase().includes(q) ||
+                            String(p.no) === q
+                        ) {
+                            itemsToRender.push({ ...p, catTitle: cat.title });
+                        }
+                    });
+                });
+                titleEl.textContent = `🔍 Arama Sonuçları (${itemsToRender.length} / 51 İfade)`;
+            } else {
+                const activeCat = CATEGORIES.find(c => c.id === currentCategoryId) || CATEGORIES[0];
+                itemsToRender = activeCat.phrases.map(p => ({ ...p, catTitle: activeCat.title }));
+                titleEl.textContent = `${activeCat.icon} ${activeCat.title} (${itemsToRender.length} İfade)`;
+            }
+
+            if (itemsToRender.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <p style="font-size:1.1rem; margin-bottom:6px;">Aramanızla eşleşen ifade bulunamadı.</p>
+                        <p style="font-size:0.9rem;">Farklı bir anahtar kelime deneyebilir veya üstteki 4 alt kategoriden birini seçebilirsiniz.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsToRender.forEach(item => {
+                const isTrToEn = currentDirection === 'TR_EN';
+                const primaryText = isTrToEn ? item.tr : item.en;
+                const secondaryText = isTrToEn ? item.en : item.tr;
+
+                // Ana tıklama hedef dili seslendirir
+                const mainSpeechText = isTrToEn ? item.en : item.tr;
+                const mainSpeechLang = isTrToEn ? 'en-US' : 'tr-TR';
+                const mainBadgeLabel = isTrToEn ? '🇬🇧 İngilizce Dinle' : '🇹🇷 Türkçe Dinle';
+
+                // İkincil buton kaynak dili seslendirir
+                const altSpeechText = isTrToEn ? item.tr : item.en;
+                const altSpeechLang = isTrToEn ? 'tr-TR' : 'en-US';
+                const altBadgeLabel = isTrToEn ? '🇹🇷 TR Dinle' : '🇬🇧 EN Dinle';
+
+                const card = document.createElement('div');
+                card.className = 'phrase-card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="phrase-top">
+                            <span class="phrase-no">#${String(item.no).padStart(2, '0')} / 51</span>
+                            <span class="phrase-cat-tag">${item.catTitle}</span>
+                        </div>
+                        <div class="primary-text" style="margin-top:10px;">${primaryText}</div>
+                        <div class="secondary-text" style="margin-top:8px;">${secondaryText}</div>
+                    </div>
+                    <div class="phrase-actions">
+                        <span class="speak-pill">
+                            <span class="wave"><i></i><i></i><i></i></span>
+                            <span>${mainBadgeLabel}</span>
+                        </span>
+                        <button type="button" class="alt-speak-btn" title="Diğer dilde dinle">
+                            ${altBadgeLabel}
+                        </button>
+                    </div>
+                `;
+
+                // Kartın geneline tıklanınca hedef dili seslendir
+                card.addEventListener('click', () => {
+                    speakText(mainSpeechText, mainSpeechLang, card);
+                });
+
+                // Klavye erişilebilirliği (Enter / Space)
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        speakText(mainSpeechText, mainSpeechLang, card);
+                    }
+                });
+
+                // İkincil dil butonuna tıklanınca diğer dili seslendir
+                const altBtn = card.querySelector('.alt-speak-btn');
+                altBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    speakText(altSpeechText, altSpeechLang, card);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        /* =====================================================================
+           OLAY DİNLEYİCİLERİ (ARAMA, HIZ AYARI, DURDURMA)
+        ===================================================================== */
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+            renderSubcategories();
+            renderPhrases();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.style.display = 'none';
+            renderSubcategories();
+            renderPhrases();
+        });
+
+        document.querySelectorAll('.speed-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                speechRate = parseFloat(btn.dataset.rate);
+            });
+        });
+
+        document.getElementById('stopAudioBtn').addEventListener('click', stopSpeech);
+
+        // Başlangıç çizimi
+        renderSubcategories();
+        renderPhrases();
+    </script>
+</body>
+</html>
